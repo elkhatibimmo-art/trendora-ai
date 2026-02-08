@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>TRENDORA AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+            direction: rtl;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        pre {
+            background: #eee;
+            padding: 15px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🚀 TRENDORA AI</h2>
+
+    <input id="topic" placeholder="اكتب الموضوع هنا..." />
+
+    <select id="type">
+        <option value="post">منشور</option>
+        <option value="reel">ريلز</option>
+        <option value="story">ستوري</option>
+    </select>
+
+    <button onclick="generate()">توليد المحتوى</button>
+
+    <pre id="result"></pre>
+</div>
+
+<script>
+async function generate() {
+    const topic = document.getElementById("topic").value;
+    const type = document.getElementById("type").value;
+    const result = document.getElementById("result");
+
+    result.textContent = "⏳ جاري التوليد...";
+
+    const response = await fetch("http://127.0.0.1:8000/generate-content", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            topic: topic,
+            content_type: type,
+            language: "ar"
+        })
+    });
+
+    const data = await response.json();
+    result.textContent = data.content;
+}
+</script>
+
+</body>
+</html>
